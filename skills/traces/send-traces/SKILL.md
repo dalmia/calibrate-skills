@@ -181,6 +181,8 @@ The whole accepted set of fields — anything else is rejected:
   conversation ties them together.
 - `message_id` — optional, their own id for the last user message, kept for
   reference only.
+- `feedback` — optional, `{is_correct, comment?}` (comment up to 2000
+  characters): a verdict on the agent's output, if the code already has one.
 - `metadata` — optional, a list of up to 100 `{"key": ..., "value": ...}` pairs,
   both strings — **not** a plain object. Prefer OpenTelemetry `gen_ai.*` key
   names where they fit.
@@ -274,6 +276,9 @@ Filters, all optional and combinable:
 - `q` — text match across message id, conversation id, history, output, metadata.
 - `output_type` — `response` (any trace with a reply, even alongside tool
   calls) or `tool_call` (traces that only issued tool calls).
+- `source` — `api` (sent by the code) or `chat` (a reply on the agent's chat
+  link).
+- `feedback` — `correct`, `wrong` or `any`: traces someone marked.
 - `labels` — repeat for each; a trace matches if it has any of them. Exact
   spelling.
 - `score` — `<evaluator id>:<condition>` where the condition is `passed`,
@@ -295,6 +300,10 @@ change, not on every page. A binary evaluator's mean is its pass rate.
 A trace may have no results yet: `latest_run_status` is `pending`,
 `processing`, `completed`, `failed` or `skipped`, and `latest_run_error` says
 why a run failed or was skipped.
+
+To record whether a turn was right after the fact, set feedback on a trace with
+`PUT /traces/{trace_uuid}/feedback` (`{is_correct, comment?}`; `is_correct: null`
+clears it). It replaces any earlier feedback.
 
 Say it plainly: "3 of your last 40 answers failed the "Emergency referral"
 evaluator — here they are", with the agent's answer quoted; not the filter

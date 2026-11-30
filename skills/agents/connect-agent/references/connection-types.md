@@ -12,7 +12,9 @@ service to point at.
 - **`--type`**: `agent` (the CLI default)
 - **Required config keys**: `system_prompt`, `llm.model` (e.g. `openai/gpt-4.1`)
 - **Optional config keys**: `stt.provider`, `tts.provider`, `settings.agent_speaks_first`,
-  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`
+  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`,
+  `knowledge_base.text` (background information the agent reads before every
+  reply, added after `system_prompt`; at most 5,000 characters)
 - **Use when**: evaluating a prompt/model choice before any service exists.
 
 ```json
@@ -93,6 +95,13 @@ turning it back on needs at least one linked evaluator that can score traces.
 Traces also take optional `labels` (your own tags, up to 50, matched exactly when
 filtering), and turns sharing a `conversation_id` are grouped into one
 conversation.
+
+## Either type: chat link limit
+
+`config.talk_to_agent.messages_per_day` caps how many replies the agent's chat
+link gives per day (counted from midnight UTC). It runs from 1 up to
+`max_chat_replies_per_day` from `GET /org-limits/me`; omit it to use the
+workspace default.
 
 ## Choosing
 
