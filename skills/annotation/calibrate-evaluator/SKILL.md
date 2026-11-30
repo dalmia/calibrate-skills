@@ -128,7 +128,8 @@ calibrate annotation-tasks add-items --task-uuid <t> \
 
 Field names per task type, translations or rewrites shown to annotators,
 tool-call items, `metadata`, and `evaluator_results` are in
-[`config-shapes.md`](../../references/config-shapes.md). If the agent's reply is
+[`config-shapes.md`](../../references/config-shapes.md). Real traces can seed the task
+instead (see `config-shapes.md`). If the agent's reply is
 a tool call, label it with a `tool-call` evaluator, not a text judge.
 
 ## Phase 2: Collect human labels
