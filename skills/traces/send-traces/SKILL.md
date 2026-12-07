@@ -274,6 +274,9 @@ Filters, all optional and combinable:
 - `q` — text match across message id, conversation id, history, output, metadata.
 - `output_type` — `response` (any trace with a reply, even alongside tool
   calls) or `tool_call` (traces that only issued tool calls).
+- `source` — `api` (sent by your code) or `chat` (a reply your agent gave on its
+  chat link).
+- `feedback` — `correct`, `wrong` or `any`: traces someone marked either way.
 - `labels` — repeat for each; a trace matches if it has any of them. Exact
   spelling.
 - `score` — `<evaluator id>:<condition>` where the condition is `passed`,
@@ -295,6 +298,21 @@ change, not on every page. A binary evaluator's mean is its pass rate.
 A trace may have no results yet: `latest_run_status` is `pending`,
 `processing`, `completed`, `failed` or `skipped`, and `latest_run_error` says
 why a run failed or was skipped.
+
+A trace can carry feedback — a correct/wrong verdict on the agent's answer with
+an optional comment. Set or change it with `calibrate traces feedback` (`PUT
+/traces/{trace_uuid}/feedback`; check `--help`); sending `is_correct` as null
+clears it. A new trace may also carry `feedback` when you create it. A trace
+reply may report `stopped_early`: the agent was cut off after calling tools too
+many times in a row, before it replied.
+
+To pick which part of a trace fills each `{{variable}}` of an evaluator when it
+scores an agent's traces, use `PUT /agents/{agent_uuid}/evaluators/{evaluator_uuid}/trace-variables`
+with `trace_variables` keyed by variable name. Values: `input`,
+`output.response`, `output.tool_calls`, `labels`, `conversation_id`,
+`message_id`, `feedback.comment`, or `metadata.<key>`. Every variable needs one;
+an empty object clears them. A trace's scores keep the `variable_values` they
+were scored with.
 
 Say it plainly: "3 of your last 40 answers failed the "Emergency referral"
 evaluator — here they are", with the agent's answer quoted; not the filter

@@ -12,7 +12,9 @@ service to point at.
 - **`--type`**: `agent` (the CLI default)
 - **Required config keys**: `system_prompt`, `llm.model` (e.g. `openai/gpt-4.1`)
 - **Optional config keys**: `stt.provider`, `tts.provider`, `settings.agent_speaks_first`,
-  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`
+  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`,
+  `knowledge_base.text` (reference information the agent reads before every
+  reply, added after `system_prompt`; at most 5,000 characters)
 - **Use when**: evaluating a prompt/model choice before any service exists.
 
 ```json
