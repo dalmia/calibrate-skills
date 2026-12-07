@@ -134,8 +134,12 @@ An evaluator is a versioned judge. A version is one prompt + model + rubric:
 ## Agent (`agents create --config-param`)
 
 See [`agents/connect-agent/references/connection-types.md`](../agents/connect-agent/references/connection-types.md).
-`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`);
+`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`, `knowledge_base.text`);
 `type=connection` (your own HTTP endpoint) carries `agent_url` (+ optional `agent_headers`, `benchmark_provider`).
+Either type may set `talk_to_agent.messages_per_day`, the replies the agent's
+chat link may give per day (from midnight UTC); it runs from 1 up to
+`max_chat_replies_per_day` from `GET /org-limits/me`, and
+leaving it out uses the workspace default.
 
 ## Annotation item (`annotation-tasks add-items --items`)
 
@@ -167,6 +171,12 @@ See [`agents/connect-agent/references/connection-types.md`](../agents/connect-ag
   annotator those labels belong to). Omit `annotations` to leave items unlabeled
   for annotators to fill.
 
+Instead of `--items` you can send `--trace-ids '[...]'` to add real traces, one
+item per trace (an `llm` task takes traces from conversation agents, an
+`llm-general` task from basic agents). Send one or the other, never both, and
+not with `--annotator-id`. The response lists `skipped_trace_ids`, traces left
+out because they hold nothing to label.
+
 Payload fields by task `--type` (`name`, unique in the task, and `description`
 are accepted by every type; unknown fields are rejected):
 
@@ -187,8 +197,8 @@ name annotators see; the judge reads only `content`. Turns in `chat_history` /
 Tool-call items (`llm`, `llm-general`): send `tool_calls`, or
 `expected_tool_calls` / `actual_tool_calls`, as
 `[{tool, arguments?, output?, accept_any_arguments?}]`. Any of these marks the
-item as a tool call for a person to judge (`is_tool_call` on the fetched item);
-use the `tool-call` evaluator type for it. For a tool call with no text reply,
+item as a tool call (`is_tool_call` on the fetched item), which only a `tool-call`
+evaluator scores; omit them for an item judged on its text reply. For a tool call with no text reply,
 `agent_response` is `""`.
 
 Other optional keys on an item, beside `payload`:
@@ -197,8 +207,8 @@ Other optional keys on an item, beside `payload`:
   labelling form. On update, omit to keep the stored pairs, send `[]` to clear.
 - `evaluator_results` — scores to record without running a judge, keyed by
   evaluator UUID (each linked to the task): `{value, reasoning?,
-  version_number?}`. A tool-call item takes only the tool-call evaluator; every
-  other item takes any evaluator except that one. The response then includes
+  version_number?}`. A tool-call item takes only `tool-call` evaluators; every
+  other item takes any evaluator that is not a `tool-call` one. The response then includes
   `evaluator_result_count` and `evaluator_run_job_id`.
 
 Updating an item replaces its whole payload.

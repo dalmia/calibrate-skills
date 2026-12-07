@@ -126,7 +126,8 @@ calibrate annotation-tasks add-items --task-uuid <t> \
   --items '[{"payload":{"name":"item-1", ...}}]'
 ```
 
-Field names per task type, translations or rewrites shown to annotators,
+To label real traffic, add traces by id instead (see *Annotation item* in
+[`config-shapes.md`](../../references/config-shapes.md)). Field names per task type, translations or rewrites shown to annotators,
 tool-call items, `metadata`, and `evaluator_results` are in
 [`config-shapes.md`](../../references/config-shapes.md). If the agent's reply is
 a tool call, label it with a `tool-call` evaluator, not a text judge.
