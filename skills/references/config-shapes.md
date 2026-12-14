@@ -136,6 +136,9 @@ An evaluator is a versioned judge. A version is one prompt + model + rubric:
 See [`agents/connect-agent/references/connection-types.md`](../agents/connect-agent/references/connection-types.md).
 `type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`);
 `type=connection` (your own HTTP endpoint) carries `agent_url` (+ optional `agent_headers`, `benchmark_provider`).
+`type=agent` also takes `knowledge_base.text` (at most 5,000 characters, read
+before every reply). Either type takes `talk_to_agent.messages_per_day`, the
+daily cap on replies from the agent's chat link.
 
 ## Annotation item (`annotation-tasks add-items --items`)
 
@@ -187,9 +190,11 @@ name annotators see; the judge reads only `content`. Turns in `chat_history` /
 Tool-call items (`llm`, `llm-general`): send `tool_calls`, or
 `expected_tool_calls` / `actual_tool_calls`, as
 `[{tool, arguments?, output?, accept_any_arguments?}]`. Any of these marks the
-item as a tool call for a person to judge (`is_tool_call` on the fetched item);
-use the `tool-call` evaluator type for it. For a tool call with no text reply,
-`agent_response` is `""`.
+item as a tool call (`is_tool_call` on the fetched item), which only a
+`tool-call` evaluator scores; omit them for an item judged on its text reply.
+`expected_tool_calls` is shown to the judge beside the calls the agent made. For
+a tool call with no text reply, `agent_response` is `""`. A task holding
+tool-call items always keeps one tool-call evaluator linked.
 
 Other optional keys on an item, beside `payload`:
 
@@ -197,8 +202,14 @@ Other optional keys on an item, beside `payload`:
   labelling form. On update, omit to keep the stored pairs, send `[]` to clear.
 - `evaluator_results` — scores to record without running a judge, keyed by
   evaluator UUID (each linked to the task): `{value, reasoning?,
-  version_number?}`. A tool-call item takes only the tool-call evaluator; every
-  other item takes any evaluator except that one. The response then includes
+  version_number?}`. A tool-call item takes only `tool-call` evaluators; every
+  other item takes any evaluator that is not a `tool-call` one. The response then includes
   `evaluator_result_count` and `evaluator_run_job_id`.
+
+To fill a task from traces instead, send `trace_ids` (up to 500; check `add-items --help` for the flag) in place of
+`items`, one item per trace. An `llm` task takes traces from conversation
+agents, an `llm-general` task from basic agents. Not allowed with
+an annotator id. Traces with nothing to label are left out and come back in
+`skipped_trace_ids`. Send `items` or `trace_ids`, not both.
 
 Updating an item replaces its whole payload.

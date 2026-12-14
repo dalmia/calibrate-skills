@@ -12,7 +12,9 @@ service to point at.
 - **`--type`**: `agent` (the CLI default)
 - **Required config keys**: `system_prompt`, `llm.model` (e.g. `openai/gpt-4.1`)
 - **Optional config keys**: `stt.provider`, `tts.provider`, `settings.agent_speaks_first`,
-  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`
+  `settings.max_assistant_turns`, `system_tools.end_call`, `data_extraction_fields`,
+  `knowledge_base.text` (information the agent reads before every reply, added
+  after `system_prompt`; at most 5,000 characters)
 - **Use when**: evaluating a prompt/model choice before any service exists.
 
 ```json
@@ -48,6 +50,17 @@ Calibrate sends conversations to an HTTP endpoint you host.
 Every request Calibrate sends to the endpoint carries the header
 `X-Calibrate-Eval: 1`. The endpoint can read it to tell a test run from a real
 user — e.g. to tag the trace it sends back, or to skip sending one.
+
+## Either type: chat link limit
+
+`talk_to_agent.messages_per_day` caps how many replies the agent's chat link may
+give in a day, counted from midnight UTC. It runs from 1 up to
+`max_chat_replies_per_day` from the workspace limits. Omit it to use the
+workspace default (`talk_to_agent.default_messages_per_day`).
+
+```json
+{"talk_to_agent": {"messages_per_day": 50}}
+```
 
 ## `interaction_type` — what the agent is called *with*
 
