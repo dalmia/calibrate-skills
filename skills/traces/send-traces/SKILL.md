@@ -181,6 +181,9 @@ The whole accepted set of fields — anything else is rejected:
   conversation ties them together.
 - `message_id` — optional, their own id for the last user message, kept for
   reference only.
+- `feedback` — optional, a verdict you already have on this turn:
+  `{"is_correct": true|false, "comment": "..."}` (`comment` up to 2000
+  characters, may be omitted).
 - `metadata` — optional, a list of up to 100 `{"key": ..., "value": ...}` pairs,
   both strings — **not** a plain object. Prefer OpenTelemetry `gen_ai.*` key
   names where they fit.
@@ -279,6 +282,9 @@ Filters, all optional and combinable:
 - `score` — `<evaluator id>:<condition>` where the condition is `passed`,
   `failed`, or an operator and number such as `>=4`. Repeat to require all.
   It matches the trace's latest scoring run.
+- `source` — `api` (sent to `POST /traces`) or `chat` (a reply the agent gave
+  on its chat link).
+- `feedback` — `correct`, `wrong` or `any`: traces someone marked that way.
 - `created_after`, `created_before` — ISO 8601, no timezone means UTC.
 - `sort_by_evaluator` with `sort_order` (`asc` or `desc`, default `desc`) —
   traces that evaluator hasn't scored sort last either way, and an evaluator
@@ -292,9 +298,23 @@ per-evaluator `results`. `include_content` adds the full `input`, `output` and
 least one matching trace, across **all** matching traces (not just the page); it costs a pass over them, so ask for it when the filters
 change, not on every page. A binary evaluator's mean is its pass rate.
 
+Each item also carries `source`, and `feedback` (`is_correct`, `comment`, `at`)
+when someone gave a verdict. To set or change one later, `PUT
+/traces/{trace_uuid}/feedback` with `{"is_correct": ..., "comment": ...}`;
+`is_correct: null` clears it. A trace has `stopped_early` true when the agent
+was cut off after calling tools as many times in a row as it may, before
+replying.
+
 A trace may have no results yet: `latest_run_status` is `pending`,
 `processing`, `completed`, `failed` or `skipped`, and `latest_run_error` says
 why a run failed or was skipped.
+
+Which part of a trace fills each variable of an evaluator linked to the agent
+is set with `PUT /agents/{agent_uuid}/evaluators/{evaluator_uuid}/trace-variables`,
+body `{"trace_variables": {"<variable>": "<source>"}}`. Sources include `input`,
+`output.response`, `output.tool_calls`, `labels`, `conversation_id`,
+`message_id` and `metadata.<key>`; the full list is in the live API docs. Each
+scored trace keeps the values it was given in `variable_values`.
 
 Say it plainly: "3 of your last 40 answers failed the "Emergency referral"
 evaluator — here they are", with the agent's answer quoted; not the filter
