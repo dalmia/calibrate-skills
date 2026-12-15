@@ -136,4 +136,4 @@ documentation, CLI reference, and API keys guide.
 
 ## License
 
-MIT
+This project is licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0). See [LICENSE](LICENSE).
