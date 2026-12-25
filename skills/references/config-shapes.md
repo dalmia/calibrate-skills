@@ -134,7 +134,7 @@ An evaluator is a versioned judge. A version is one prompt + model + rubric:
 ## Agent (`agents create --config-param`)
 
 See [`agents/connect-agent/references/connection-types.md`](../agents/connect-agent/references/connection-types.md).
-`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`);
+`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`, `knowledge_base.text`);
 `type=connection` (your own HTTP endpoint) carries `agent_url` (+ optional `agent_headers`, `benchmark_provider`).
 
 ## Annotation item (`annotation-tasks add-items --items`)
@@ -162,10 +162,16 @@ See [`agents/connect-agent/references/connection-types.md`](../agents/connect-ag
   that evaluator's `{{variable}}` values for this item.
 - `annotations` — **optional**. Human labels to seed, keyed by evaluator UUID
   (each must be linked to the task). `value` is a bool for a `binary` evaluator
-  or a number for a `rating` one; `reasoning` is optional. Whenever any item
+  or one of the scale's numbers for a `rating` one; `reasoning` is optional. Whenever any item
   carries `annotations`, the request must set `--annotator-id <id>` (the
   annotator those labels belong to). Omit `annotations` to leave items unlabeled
   for annotators to fill.
+
+Instead of `--items`, `add-items` can take `--trace-ids` (1–500 trace IDs, one
+item per trace) to label real traces: an `llm` task takes traces from
+conversation agents, an `llm-general` task from basic agents. Send one of the
+two, not both, and no `--annotator-id` with trace IDs. The response lists
+`skipped_trace_ids`, the traces left out because they hold nothing to label.
 
 Payload fields by task `--type` (`name`, unique in the task, and `description`
 are accepted by every type; unknown fields are rejected):
@@ -187,9 +193,11 @@ name annotators see; the judge reads only `content`. Turns in `chat_history` /
 Tool-call items (`llm`, `llm-general`): send `tool_calls`, or
 `expected_tool_calls` / `actual_tool_calls`, as
 `[{tool, arguments?, output?, accept_any_arguments?}]`. Any of these marks the
-item as a tool call for a person to judge (`is_tool_call` on the fetched item);
-use the `tool-call` evaluator type for it. For a tool call with no text reply,
-`agent_response` is `""`.
+item as a tool call (`is_tool_call` on the fetched item), which only a
+`tool-call` evaluator scores. `expected_tool_calls` is shown to the judge beside
+the calls the agent made; omit it to judge without expected calls. For a tool
+call with no text reply, `agent_response` is `""`; omit the tool-call keys on an
+item judged on its text reply.
 
 Other optional keys on an item, beside `payload`:
 

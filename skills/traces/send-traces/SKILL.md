@@ -181,6 +181,8 @@ The whole accepted set of fields — anything else is rejected:
   conversation ties them together.
 - `message_id` — optional, their own id for the last user message, kept for
   reference only.
+- `feedback` — optional, `{is_correct, comment?}`: a verdict on the agent's
+  output if their code already has one (a thumbs up/down). Omit if none.
 - `metadata` — optional, a list of up to 100 `{"key": ..., "value": ...}` pairs,
   both strings — **not** a plain object. Prefer OpenTelemetry `gen_ai.*` key
   names where they fit.
@@ -279,6 +281,9 @@ Filters, all optional and combinable:
 - `score` — `<evaluator id>:<condition>` where the condition is `passed`,
   `failed`, or an operator and number such as `>=4`. Repeat to require all.
   It matches the trace's latest scoring run.
+- `source` — `api` (sent by their code) or `chat` (a reply the agent gave on its
+  chat link).
+- `feedback` — `correct`, `wrong` or `any` (marked either way).
 - `created_after`, `created_before` — ISO 8601, no timezone means UTC.
 - `sort_by_evaluator` with `sort_order` (`asc` or `desc`, default `desc`) —
   traces that evaluator hasn't scored sort last either way, and an evaluator
@@ -291,6 +296,22 @@ per-evaluator `results`. `include_content` adds the full `input`, `output` and
 `score_averages`, one mean per evaluator linked to the agent that scored at
 least one matching trace, across **all** matching traces (not just the page); it costs a pass over them, so ask for it when the filters
 change, not on every page. A binary evaluator's mean is its pass rate.
+
+Each item also carries its `source`, any `feedback` (`is_correct`, `comment`),
+and `stopped_early` — true when the agent was cut off after calling tools as many
+times in a row as it may, before it replied.
+
+To set or change the verdict on an existing trace, use `calibrate traces
+set-feedback` (`is_correct` and an optional `comment`; `is_correct` null clears
+it); it replaces any earlier feedback.
+
+An evaluator linked to the agent fills each of its `{{variable}}`s from a part of
+each trace. To change that, use `calibrate agents update-evaluator-trace-variables`
+(check `--help`): a map of variable name to one of `input`, `output.response`,
+`output.tool_calls`, `labels`, `conversation_id`, `message_id`,
+`feedback.comment`, `metadata.<key>`, or `fixed:<text>`. Every variable needs a
+value; the map replaces the stored one, and `{}` clears it. Each result keeps
+the values it was scored with.
 
 A trace may have no results yet: `latest_run_status` is `pending`,
 `processing`, `completed`, `failed` or `skipped`, and `latest_run_error` says
