@@ -66,7 +66,7 @@ Then install the CLI, authenticate, and run the guided onboarding skill:
 
 ```bash
 brew install dalmia/tap/calibrate
-calibrate login          # API key from Workspace settings → API keys
+calibrate login          # API key from Your workspace → API keys
 ```
 
 Install a single skill instead of all of them, or list what's available:

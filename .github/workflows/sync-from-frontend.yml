@@ -130,7 +130,7 @@ jobs:
                for one agent. If a page moves, is renamed, or its tab is renamed,
                the skills send people somewhere dead.
             2. **The words someone is told to click.** A skill says to go to
-               "Workspace settings → API keys". If the app now calls it something
+               "Your workspace → API keys". If the app now calls it something
                else, that instruction no longer matches what is on screen.
             3. **The names the app shows for things the skills also say out
                loud** — what a kind of agent, a kind of test, or a kind of judge

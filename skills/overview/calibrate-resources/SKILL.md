@@ -69,7 +69,7 @@ about.
 
 ```bash
 brew install dalmia/tap/calibrate    # install the CLI
-calibrate login                      # authenticate (API key from workspace settings)
+calibrate login                      # authenticate (API key from Your workspace → API keys)
 calibrate agents list                # confirm auth with a real call
 ```
 
@@ -80,7 +80,7 @@ can't tell you the key is actually valid. For that, use a real read like
 `calibrate agents list`: a `401` there means not signed in, or a key for the
 wrong deployment (see *Which Calibrate* below).
 
-API key: **Workspace settings → API keys**
+API key: **Your workspace → API keys**
 (https://calibrate.artpark.ai/workspace-settings?tab=api-keys).
 
 ### Which Calibrate — hosted or self-hosted

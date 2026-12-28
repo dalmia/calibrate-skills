@@ -86,7 +86,7 @@ If unauthenticated, guide the user:
 calibrate login
 ```
 
-An API key is created under **Workspace settings → API keys**
+An API key is created under **Your workspace → API keys**
 (https://calibrate.artpark.ai/workspace-settings?tab=api-keys). No account →
 send them to https://calibrate.artpark.ai to sign up.
 
