@@ -104,7 +104,7 @@ calibrate login
 For self-hosted, find the URL of their deployment's API host — often not the
 same as the web address they visit (see
 [`../../overview/calibrate-resources/SKILL.md`](../../overview/calibrate-resources/SKILL.md)
-→ *Which Calibrate*). An API key is created under **Workspace settings → API
+→ *Which Calibrate*). An API key is created under **Your workspace → API
 keys** (https://calibrate.artpark.ai/workspace-settings?tab=api-keys) on hosted,
 or the equivalent settings page on their deployment.
 
@@ -186,7 +186,7 @@ The whole accepted set of fields — anything else is rejected:
   names where they fit.
 
 The code needs two things from Calibrate: the backend host to post to, and a
-workspace API key for the `X-API-Key` header (**Workspace settings → API keys**).
+workspace API key for the `X-API-Key` header (**Your workspace → API keys**).
 Both belong in the codebase's own environment config, never written into the
 source — set them the way that codebase already handles secrets.
 
