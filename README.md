@@ -2,7 +2,7 @@
 
 Agent Skills for evaluating AI agents with [Calibrate](https://calibrate.artpark.ai).
 Follows the [Agent Skills](https://agentskills.io) open standard, so they work
-with Claude Code, Cursor, Windsurf, Codex, and other compatible agents.
+with Claude Code, Cursor, Antigravity, Codex, and other compatible agents.
 
 ## Overview
 
@@ -53,8 +53,8 @@ npx skills add dalmia/calibrate-skills --agent claude-code -g
 # Cursor
 npx skills add dalmia/calibrate-skills --agent cursor
 
-# Windsurf
-npx skills add dalmia/calibrate-skills --agent windsurf
+# Antigravity
+npx skills add dalmia/calibrate-skills --agent antigravity
 
 # Codex
 npx skills add dalmia/calibrate-skills --agent codex
