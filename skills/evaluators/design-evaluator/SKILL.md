@@ -87,7 +87,7 @@ calibrate login
 ```
 
 An API key is created under **Your workspace → API keys**
-(https://calibrate.artpark.ai/workspace-settings?tab=api-keys). No account →
+(https://calibrate.artpark.ai/workspace/api-keys). No account →
 send them to https://calibrate.artpark.ai to sign up.
 
 List existing evaluators so you know what is already there:
