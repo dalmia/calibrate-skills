@@ -81,7 +81,7 @@ can't tell you the key is actually valid. For that, use a real read like
 wrong deployment (see *Which Calibrate* below).
 
 API key: **Your workspace → API keys**
-(https://calibrate.artpark.ai/workspace-settings?tab=api-keys).
+(https://calibrate.artpark.ai/workspace/api-keys).
 
 ### Which Calibrate — hosted or self-hosted
 

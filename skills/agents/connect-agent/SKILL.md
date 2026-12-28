@@ -113,7 +113,7 @@ For self-hosted, find the URL of their deployment's API host — often not the
 same as the web address they visit (see
 [`../../overview/calibrate-resources/SKILL.md`](../../overview/calibrate-resources/SKILL.md)
 → *Which Calibrate*). An API key is created under **Your workspace → API
-keys** (https://calibrate.artpark.ai/workspace-settings?tab=api-keys) on hosted,
+keys** (https://calibrate.artpark.ai/workspace/api-keys) on hosted,
 or the equivalent settings page on their deployment. No account → send them to
 https://calibrate.artpark.ai to sign up.
 

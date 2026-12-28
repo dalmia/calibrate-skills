@@ -75,7 +75,7 @@ calibrate agents list   # real read — 401 = not signed in, or key for the wron
 ```
 
 If unauthenticated, run `calibrate login` (an API key lives under **Your
-workspace → API keys**, https://calibrate.artpark.ai/workspace-settings?tab=api-keys).
+workspace → API keys**, https://calibrate.artpark.ai/workspace/api-keys).
 
 Confirm the target agent. If `$ARGUMENTS` gave a UUID, use it. If it gave a
 name, resolve it:
