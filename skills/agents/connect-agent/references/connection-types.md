@@ -90,9 +90,19 @@ each be either kind.
 `config.traces.scoring.enabled` (default on) controls whether traces sent for the
 agent are scored by its linked evaluators. Set it to `false` to stop scoring;
 turning it back on needs at least one linked evaluator that can score traces.
-Traces also take optional `labels` (your own tags, up to 50, matched exactly when
+`config.talk_to_agent.messages_per_day` (either type) caps how many replies the
+agent's chat link gives per day, counted from midnight UTC: 1 up to
+`max_chat_replies_per_day` from `GET /org-limits/me`. Omit it to use the
+workspace default. Traces also take optional `labels` (your own tags, up to 50, matched exactly when
 filtering), and turns sharing a `conversation_id` are grouped into one
 conversation.
+
+An evaluator linked to the agent fills each of its variables from a part of the
+trace. Change that mapping with `PUT /agents/{agent_uuid}/evaluators/{evaluator_uuid}/trace-variables`,
+body `{"trace_variables": {"<variable>": "<part>"}}`, where the part is
+`input`, `output.response`, `output.tool_calls`, `labels`, `conversation_id`,
+`message_id`, `metadata.<key>` and similar. Linked evaluators list their current
+mapping as `trace_variables`.
 
 ## Choosing
 
