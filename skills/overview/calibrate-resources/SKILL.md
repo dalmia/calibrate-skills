@@ -188,7 +188,7 @@ Look it up in the docs, which are kept up to date with the app:
    page with one line on what it covers.
 2. Pick the page that answers the question and fetch it. Each page is plain
    text at its listed address, for example
-   `https://docs.calibrate.artpark.ai/app/evaluators/create.md`.
+   `https://docs.calibrate.artpark.ai/evaluators/create.md`.
 3. Answer from that page in plain words, and give the person the page's address
    without `.md` so they can see its screenshots.
 
