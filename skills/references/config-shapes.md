@@ -134,7 +134,7 @@ An evaluator is a versioned judge. A version is one prompt + model + rubric:
 ## Agent (`agents create --config-param`)
 
 See [`agents/connect-agent/references/connection-types.md`](../agents/connect-agent/references/connection-types.md).
-`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`);
+`type=agent` (built inside Calibrate) carries `system_prompt` + `llm.model` (+ optional `stt`, `tts`, `settings`, `knowledge_base.text`);
 `type=connection` (your own HTTP endpoint) carries `agent_url` (+ optional `agent_headers`, `benchmark_provider`).
 
 ## Annotation item (`annotation-tasks add-items --items`)
@@ -184,12 +184,24 @@ are accepted by every type; unknown fields are rejected):
 name annotators see; the judge reads only `content`. Turns in `chat_history` /
 `transcript` take `label` and `versions` too.
 
+Any of those texts (and any turn) can also carry a `file`: an image, video or
+voice note shown to annotators, sent as `{"data": "data:image/jpeg;base64,..."}`
+(up to 25 MB; JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC). Put a voice
+note's transcript in `content`. Evaluators can't run on an item with an image,
+a video, or a voice note without a transcript. On read, `file` has `type`, `path`
+and a temporary `url`.
+
+To build a task from traces already sent, `add-items` takes `trace_ids` (1–500)
+instead of `items` — not both. An `llm` task takes traces from conversation
+agents, an `llm-general` task from basic agents.
+
 Tool-call items (`llm`, `llm-general`): send `tool_calls`, or
 `expected_tool_calls` / `actual_tool_calls`, as
 `[{tool, arguments?, output?, accept_any_arguments?}]`. Any of these marks the
-item as a tool call for a person to judge (`is_tool_call` on the fetched item);
-use the `tool-call` evaluator type for it. For a tool call with no text reply,
-`agent_response` is `""`.
+item as a tool call, which only a `tool-call` evaluator scores (`is_tool_call`
+on the fetched item); omit them for an item judged on its text reply, and omit
+`expected_tool_calls` to judge without expected calls. For a tool call with no
+text reply, `agent_response` is `""`.
 
 Other optional keys on an item, beside `payload`:
 
@@ -197,8 +209,8 @@ Other optional keys on an item, beside `payload`:
   labelling form. On update, omit to keep the stored pairs, send `[]` to clear.
 - `evaluator_results` — scores to record without running a judge, keyed by
   evaluator UUID (each linked to the task): `{value, reasoning?,
-  version_number?}`. A tool-call item takes only the tool-call evaluator; every
-  other item takes any evaluator except that one. The response then includes
+  version_number?}`. A tool-call item takes only `tool-call` evaluators; every
+  other item takes any evaluator that is not a `tool-call` one. The response then includes
   `evaluator_result_count` and `evaluator_run_job_id`.
 
 Updating an item replaces its whole payload.

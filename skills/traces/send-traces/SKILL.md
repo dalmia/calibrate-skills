@@ -181,6 +181,10 @@ The whole accepted set of fields — anything else is rejected:
   conversation ties them together.
 - `message_id` — optional, their own id for the last user message, kept for
   reference only.
+- `feedback` — optional `{is_correct, comment?}` (comment up to 2,000 chars),
+  when the code already knows whether the answer was right. To set, change or
+  clear it later: `PUT /traces/{trace_uuid}/feedback` with `is_correct`
+  (`null` clears it).
 - `metadata` — optional, a list of up to 100 `{"key": ..., "value": ...}` pairs,
   both strings — **not** a plain object. Prefer OpenTelemetry `gen_ai.*` key
   names where they fit.
@@ -279,6 +283,9 @@ Filters, all optional and combinable:
 - `score` — `<evaluator id>:<condition>` where the condition is `passed`,
   `failed`, or an operator and number such as `>=4`. Repeat to require all.
   It matches the trace's latest scoring run.
+- `source` — `api` (sent to `POST /traces`) or `chat` (a reply the agent gave
+  on its chat link).
+- `feedback` — `correct`, `wrong` or `any`: traces someone marked right or wrong.
 - `created_after`, `created_before` — ISO 8601, no timezone means UTC.
 - `sort_by_evaluator` with `sort_order` (`asc` or `desc`, default `desc`) —
   traces that evaluator hasn't scored sort last either way, and an evaluator
