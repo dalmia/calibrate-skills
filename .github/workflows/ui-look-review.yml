@@ -61,8 +61,8 @@ jobs:
 
             - a page's web address
             - the name of a page, tab or button the person is told to click
-              when they must do something in the app themselves ("Your
-              workspace → API keys")
+              when they must do something in the app themselves ("Workspace
+              settings → API keys")
             - API field names, even ones like `color`
             - what the product does ("a rating test passes only at the highest
               number")
